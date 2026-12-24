@@ -1,0 +1,22 @@
+# Notas internas
+/DEPENDENCIAS.md
+
+# Dependencias y builds
+node_modules/
+dist/
+
+# Variables de entorno
+.env
+.env.local
+
+# Sistema
+.DS_Store
+*.log
+
+# Archivos comprimidos de entrega
+*.zip
+.env.test
+
+# Imágenes subidas al servidor
+backend/uploads/*
+!backend/uploads/.gitkeep
