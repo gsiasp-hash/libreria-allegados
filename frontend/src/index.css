@@ -1,0 +1,23 @@
+@import "tailwindcss";
+
+@theme {
+  --color-crema: #faf6ee;
+  --color-papel: #f1e9da;
+  --color-borde: #e0d4bf;
+  --color-cafe: #3b2a20;
+  --color-cafe-suave: #6b5546;
+  --color-terracota: #a54a26;
+  --color-terracota-oscuro: #873b1c;
+  --color-verde: #3f5e45;
+
+  --font-serif: "Lora", Georgia, serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+}
+
+body {
+  @apply bg-crema text-cafe font-sans antialiased;
+}
+
+h1, h2, h3 {
+  @apply font-serif;
+}
