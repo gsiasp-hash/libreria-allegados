@@ -1,0 +1,741 @@
+{
+  "client": "Thunder Client",
+  "collectionName": "Allegados API",
+  "dateExported": "2026-12-23T12:00:00.000Z",
+  "version": "1.2",
+  "folders": [
+    {
+      "_id": "f0",
+      "name": "Usuarios",
+      "containerId": "",
+      "created": "2026-12-23T12:00:00.000Z",
+      "sortNum": 10000
+    },
+    {
+      "_id": "f1",
+      "name": "Libros",
+      "containerId": "",
+      "created": "2026-12-23T12:00:00.000Z",
+      "sortNum": 20000
+    },
+    {
+      "_id": "f2",
+      "name": "Favoritos",
+      "containerId": "",
+      "created": "2026-12-23T12:00:00.000Z",
+      "sortNum": 30000
+    },
+    {
+      "_id": "f3",
+      "name": "Carrito",
+      "containerId": "",
+      "created": "2026-12-23T12:00:00.000Z",
+      "sortNum": 40000
+    },
+    {
+      "_id": "f4",
+      "name": "Pedidos",
+      "containerId": "",
+      "created": "2026-12-23T12:00:00.000Z",
+      "sortNum": 50000
+    },
+    {
+      "_id": "f5",
+      "name": "Reseñas",
+      "containerId": "",
+      "created": "2026-12-23T12:00:00.000Z",
+      "sortNum": 60000
+    }
+  ],
+  "requests": [
+    {
+      "_id": "r1",
+      "colId": "allegados",
+      "containerId": "f0",
+      "name": "Registrar usuario",
+      "url": "{{url}}/usuarios",
+      "method": "POST",
+      "sortNum": 10000,
+      "created": "2026-12-23T12:00:00.000Z",
+      "modified": "2026-12-23T12:00:00.000Z",
+      "headers": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"nombre\": \"Lectora Nueva\",\n  \"email\": \"nueva@correo.cl\",\n  \"password\": \"12345678\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "r2",
+      "colId": "allegados",
+      "containerId": "f0",
+      "name": "Login cliente",
+      "url": "{{url}}/login",
+      "method": "POST",
+      "sortNum": 20000,
+      "created": "2026-12-23T12:00:00.000Z",
+      "modified": "2026-12-23T12:00:00.000Z",
+      "headers": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"email\": \"cliente@allegados.cl\",\n  \"password\": \"12345678\"\n}",
+        "form": []
+      },
+      "tests": [
+        {
+          "type": "set-env-var",
+          "custom": "json.token",
+          "action": "setto",
+          "value": "{{tokenCliente}}"
+        }
+      ]
+    },
+    {
+      "_id": "r3",
+      "colId": "allegados",
+      "containerId": "f0",
+      "name": "Login admin",
+      "url": "{{url}}/login",
+      "method": "POST",
+      "sortNum": 30000,
+      "created": "2026-12-23T12:00:00.000Z",
+      "modified": "2026-12-23T12:00:00.000Z",
+      "headers": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"email\": \"admin@allegados.cl\",\n  \"password\": \"12345678\"\n}",
+        "form": []
+      },
+      "tests": [
+        {
+          "type": "set-env-var",
+          "custom": "json.token",
+          "action": "setto",
+          "value": "{{tokenAdmin}}"
+        }
+      ]
+    },
+    {
+      "_id": "r4",
+      "colId": "allegados",
+      "containerId": "f0",
+      "name": "Login con contraseña incorrecta (401)",
+      "url": "{{url}}/login",
+      "method": "POST",
+      "sortNum": 40000,
+      "created": "2026-12-23T12:00:00.000Z",
+      "modified": "2026-12-23T12:00:00.000Z",
+      "headers": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"email\": \"cliente@allegados.cl\",\n  \"password\": \"otra-clave\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "r5",
+      "colId": "allegados",
+      "containerId": "f0",
+      "name": "Ver perfil",
+      "url": "{{url}}/usuarios/perfil",
+      "method": "GET",
+      "sortNum": 50000,
+      "created": "2026-12-23T12:00:00.000Z",
+      "modified": "2026-12-23T12:00:00.000Z",
+      "headers": [],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{tokenCliente}}"
+      }
+    },
+    {
+      "_id": "r6",
+      "colId": "allegados",
+      "containerId": "f0",
+      "name": "Ver perfil sin token (401)",
+      "url": "{{url}}/usuarios/perfil",
+      "method": "GET",
+      "sortNum": 60000,
+      "created": "2026-12-23T12:00:00.000Z",
+      "modified": "2026-12-23T12:00:00.000Z",
+      "headers": []
+    },
+    {
+      "_id": "r7",
+      "colId": "allegados",
+      "containerId": "f0",
+      "name": "Editar perfil",
+      "url": "{{url}}/usuarios/perfil",
+      "method": "PUT",
+      "sortNum": 70000,
+      "created": "2026-12-23T12:00:00.000Z",
+      "modified": "2026-12-23T12:00:00.000Z",
+      "headers": [],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{tokenCliente}}"
+      },
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"nombre\": \"Camila Rojas\",\n  \"email\": \"cliente@allegados.cl\",\n  \"telefono\": \"+56 9 1234 5678\",\n  \"direccion\": \"Av. Siempre Viva 123, Santiago\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "r8",
+      "colId": "allegados",
+      "containerId": "f0",
+      "name": "Cambiar contraseña",
+      "url": "{{url}}/usuarios/password",
+      "method": "PUT",
+      "sortNum": 80000,
+      "created": "2026-12-23T12:00:00.000Z",
+      "modified": "2026-12-23T12:00:00.000Z",
+      "headers": [],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{tokenCliente}}"
+      },
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"password_actual\": \"12345678\",\n  \"password_nueva\": \"12345678\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "r9",
+      "colId": "allegados",
+      "containerId": "f1",
+      "name": "Listar libros",
+      "url": "{{url}}/libros",
+      "method": "GET",
+      "sortNum": 90000,
+      "created": "2026-12-23T12:00:00.000Z",
+      "modified": "2026-12-23T12:00:00.000Z",
+      "headers": []
+    },
+    {
+      "_id": "r10",
+      "colId": "allegados",
+      "containerId": "f1",
+      "name": "Listar con filtros",
+      "url": "{{url}}/libros?buscar=a&categoria=Novela&orden=precio_asc&pagina=1",
+      "method": "GET",
+      "sortNum": 100000,
+      "created": "2026-12-23T12:00:00.000Z",
+      "modified": "2026-12-23T12:00:00.000Z",
+      "headers": []
+    },
+    {
+      "_id": "r11",
+      "colId": "allegados",
+      "containerId": "f1",
+      "name": "Detalle de un libro",
+      "url": "{{url}}/libros/1",
+      "method": "GET",
+      "sortNum": 110000,
+      "created": "2026-12-23T12:00:00.000Z",
+      "modified": "2026-12-23T12:00:00.000Z",
+      "headers": []
+    },
+    {
+      "_id": "r12",
+      "colId": "allegados",
+      "containerId": "f1",
+      "name": "Libro que no existe (404)",
+      "url": "{{url}}/libros/9999",
+      "method": "GET",
+      "sortNum": 120000,
+      "created": "2026-12-23T12:00:00.000Z",
+      "modified": "2026-12-23T12:00:00.000Z",
+      "headers": []
+    },
+    {
+      "_id": "r13",
+      "colId": "allegados",
+      "containerId": "f1",
+      "name": "Crear libro (admin)",
+      "url": "{{url}}/libros",
+      "method": "POST",
+      "sortNum": 130000,
+      "created": "2026-12-23T12:00:00.000Z",
+      "modified": "2026-12-23T12:00:00.000Z",
+      "headers": [],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{tokenAdmin}}"
+      },
+      "body": {
+        "type": "formdata",
+        "raw": "",
+        "form": [
+          {
+            "name": "titulo",
+            "value": "Pedro Páramo"
+          },
+          {
+            "name": "autor",
+            "value": "Juan Rulfo"
+          },
+          {
+            "name": "descripcion",
+            "value": "Novela corta en buen estado."
+          },
+          {
+            "name": "precio",
+            "value": "4000"
+          },
+          {
+            "name": "categoria",
+            "value": "Novela"
+          },
+          {
+            "name": "estado",
+            "value": "Buen estado"
+          },
+          {
+            "name": "editorial",
+            "value": "FCE"
+          },
+          {
+            "name": "anio",
+            "value": "1955"
+          }
+        ],
+        "files": [
+          {
+            "name": "imagen",
+            "value": ""
+          }
+        ]
+      }
+    },
+    {
+      "_id": "r14",
+      "colId": "allegados",
+      "containerId": "f1",
+      "name": "Crear libro como cliente (403)",
+      "url": "{{url}}/libros",
+      "method": "POST",
+      "sortNum": 140000,
+      "created": "2026-12-23T12:00:00.000Z",
+      "modified": "2026-12-23T12:00:00.000Z",
+      "headers": [],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{tokenCliente}}"
+      },
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"titulo\": \"Pedro Páramo\",\n  \"autor\": \"Juan Rulfo\",\n  \"descripcion\": \"Novela corta en buen estado.\",\n  \"precio\": 4000,\n  \"categoria\": \"Novela\",\n  \"estado\": \"Buen estado\",\n  \"editorial\": \"FCE\",\n  \"anio\": 1955\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "r15",
+      "colId": "allegados",
+      "containerId": "f1",
+      "name": "Editar libro (admin)",
+      "url": "{{url}}/libros/2",
+      "method": "PUT",
+      "sortNum": 150000,
+      "created": "2026-12-23T12:00:00.000Z",
+      "modified": "2026-12-23T12:00:00.000Z",
+      "headers": [],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{tokenAdmin}}"
+      },
+      "body": {
+        "type": "formdata",
+        "raw": "",
+        "form": [
+          {
+            "name": "titulo",
+            "value": "Rayuela"
+          },
+          {
+            "name": "autor",
+            "value": "Julio Cortázar"
+          },
+          {
+            "name": "descripcion",
+            "value": "Novela corta en buen estado."
+          },
+          {
+            "name": "precio",
+            "value": "5000"
+          },
+          {
+            "name": "categoria",
+            "value": "Novela"
+          },
+          {
+            "name": "estado",
+            "value": "Buen estado"
+          },
+          {
+            "name": "editorial",
+            "value": "FCE"
+          },
+          {
+            "name": "anio",
+            "value": "1955"
+          }
+        ],
+        "files": [
+          {
+            "name": "imagen",
+            "value": ""
+          }
+        ]
+      }
+    },
+    {
+      "_id": "r16",
+      "colId": "allegados",
+      "containerId": "f1",
+      "name": "Eliminar libro (admin)",
+      "url": "{{url}}/libros/5",
+      "method": "DELETE",
+      "sortNum": 160000,
+      "created": "2026-12-23T12:00:00.000Z",
+      "modified": "2026-12-23T12:00:00.000Z",
+      "headers": [],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{tokenAdmin}}"
+      }
+    },
+    {
+      "_id": "r17",
+      "colId": "allegados",
+      "containerId": "f1",
+      "name": "Eliminar libro vendido (409)",
+      "url": "{{url}}/libros/12",
+      "method": "DELETE",
+      "sortNum": 170000,
+      "created": "2026-12-23T12:00:00.000Z",
+      "modified": "2026-12-23T12:00:00.000Z",
+      "headers": [],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{tokenAdmin}}"
+      }
+    },
+    {
+      "_id": "r18",
+      "colId": "allegados",
+      "containerId": "f1",
+      "name": "Mis publicaciones (admin)",
+      "url": "{{url}}/usuarios/publicaciones",
+      "method": "GET",
+      "sortNum": 180000,
+      "created": "2026-12-23T12:00:00.000Z",
+      "modified": "2026-12-23T12:00:00.000Z",
+      "headers": [],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{tokenAdmin}}"
+      }
+    },
+    {
+      "_id": "r19",
+      "colId": "allegados",
+      "containerId": "f2",
+      "name": "Ver favoritos",
+      "url": "{{url}}/favoritos",
+      "method": "GET",
+      "sortNum": 190000,
+      "created": "2026-12-23T12:00:00.000Z",
+      "modified": "2026-12-23T12:00:00.000Z",
+      "headers": [],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{tokenCliente}}"
+      }
+    },
+    {
+      "_id": "r20",
+      "colId": "allegados",
+      "containerId": "f2",
+      "name": "Agregar favorito",
+      "url": "{{url}}/favoritos",
+      "method": "POST",
+      "sortNum": 200000,
+      "created": "2026-12-23T12:00:00.000Z",
+      "modified": "2026-12-23T12:00:00.000Z",
+      "headers": [],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{tokenCliente}}"
+      },
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"libro_id\": 3\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "r21",
+      "colId": "allegados",
+      "containerId": "f2",
+      "name": "Quitar favorito",
+      "url": "{{url}}/favoritos/3",
+      "method": "DELETE",
+      "sortNum": 210000,
+      "created": "2026-12-23T12:00:00.000Z",
+      "modified": "2026-12-23T12:00:00.000Z",
+      "headers": [],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{tokenCliente}}"
+      }
+    },
+    {
+      "_id": "r22",
+      "colId": "allegados",
+      "containerId": "f3",
+      "name": "Ver carrito",
+      "url": "{{url}}/carrito",
+      "method": "GET",
+      "sortNum": 220000,
+      "created": "2026-12-23T12:00:00.000Z",
+      "modified": "2026-12-23T12:00:00.000Z",
+      "headers": [],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{tokenCliente}}"
+      }
+    },
+    {
+      "_id": "r23",
+      "colId": "allegados",
+      "containerId": "f3",
+      "name": "Agregar al carrito",
+      "url": "{{url}}/carrito",
+      "method": "POST",
+      "sortNum": 230000,
+      "created": "2026-12-23T12:00:00.000Z",
+      "modified": "2026-12-23T12:00:00.000Z",
+      "headers": [],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{tokenCliente}}"
+      },
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"libro_id\": 4\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "r24",
+      "colId": "allegados",
+      "containerId": "f3",
+      "name": "Agregar otro libro",
+      "url": "{{url}}/carrito",
+      "method": "POST",
+      "sortNum": 240000,
+      "created": "2026-12-23T12:00:00.000Z",
+      "modified": "2026-12-23T12:00:00.000Z",
+      "headers": [],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{tokenCliente}}"
+      },
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"libro_id\": 6\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "r25",
+      "colId": "allegados",
+      "containerId": "f3",
+      "name": "Agregar libro vendido (409)",
+      "url": "{{url}}/carrito",
+      "method": "POST",
+      "sortNum": 250000,
+      "created": "2026-12-23T12:00:00.000Z",
+      "modified": "2026-12-23T12:00:00.000Z",
+      "headers": [],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{tokenCliente}}"
+      },
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"libro_id\": 12\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "r26",
+      "colId": "allegados",
+      "containerId": "f3",
+      "name": "Quitar del carrito",
+      "url": "{{url}}/carrito/6",
+      "method": "DELETE",
+      "sortNum": 260000,
+      "created": "2026-12-23T12:00:00.000Z",
+      "modified": "2026-12-23T12:00:00.000Z",
+      "headers": [],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{tokenCliente}}"
+      }
+    },
+    {
+      "_id": "r27",
+      "colId": "allegados",
+      "containerId": "f4",
+      "name": "Pagar carrito",
+      "url": "{{url}}/pedidos",
+      "method": "POST",
+      "sortNum": 270000,
+      "created": "2026-12-23T12:00:00.000Z",
+      "modified": "2026-12-23T12:00:00.000Z",
+      "headers": [],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{tokenCliente}}"
+      }
+    },
+    {
+      "_id": "r28",
+      "colId": "allegados",
+      "containerId": "f4",
+      "name": "Mis compras",
+      "url": "{{url}}/pedidos",
+      "method": "GET",
+      "sortNum": 280000,
+      "created": "2026-12-23T12:00:00.000Z",
+      "modified": "2026-12-23T12:00:00.000Z",
+      "headers": [],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{tokenCliente}}"
+      }
+    },
+    {
+      "_id": "r29",
+      "colId": "allegados",
+      "containerId": "f4",
+      "name": "Detalle de un pedido",
+      "url": "{{url}}/pedidos/1",
+      "method": "GET",
+      "sortNum": 290000,
+      "created": "2026-12-23T12:00:00.000Z",
+      "modified": "2026-12-23T12:00:00.000Z",
+      "headers": [],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{tokenCliente}}"
+      }
+    },
+    {
+      "_id": "r30",
+      "colId": "allegados",
+      "containerId": "f5",
+      "name": "Reseñas de un libro",
+      "url": "{{url}}/libros/1/resenas",
+      "method": "GET",
+      "sortNum": 300000,
+      "created": "2026-12-23T12:00:00.000Z",
+      "modified": "2026-12-23T12:00:00.000Z",
+      "headers": []
+    },
+    {
+      "_id": "r31",
+      "colId": "allegados",
+      "containerId": "f5",
+      "name": "Escribir reseña",
+      "url": "{{url}}/libros/2/resenas",
+      "method": "POST",
+      "sortNum": 310000,
+      "created": "2026-12-23T12:00:00.000Z",
+      "modified": "2026-12-23T12:00:00.000Z",
+      "headers": [],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{tokenCliente}}"
+      },
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"estrellas\": 4,\n  \"comentario\": \"Muy buen libro\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "r32",
+      "colId": "allegados",
+      "containerId": "f5",
+      "name": "Mis reseñas",
+      "url": "{{url}}/resenas",
+      "method": "GET",
+      "sortNum": 320000,
+      "created": "2026-12-23T12:00:00.000Z",
+      "modified": "2026-12-23T12:00:00.000Z",
+      "headers": [],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{tokenCliente}}"
+      }
+    },
+    {
+      "_id": "r33",
+      "colId": "allegados",
+      "containerId": "f5",
+      "name": "Editar reseña",
+      "url": "{{url}}/resenas/1",
+      "method": "PUT",
+      "sortNum": 330000,
+      "created": "2026-12-23T12:00:00.000Z",
+      "modified": "2026-12-23T12:00:00.000Z",
+      "headers": [],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{tokenCliente}}"
+      },
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"estrellas\": 4,\n  \"comentario\": \"Llegó tal cual lo describían.\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "r34",
+      "colId": "allegados",
+      "containerId": "f5",
+      "name": "Eliminar reseña ajena (403)",
+      "url": "{{url}}/resenas/1",
+      "method": "DELETE",
+      "sortNum": 340000,
+      "created": "2026-12-23T12:00:00.000Z",
+      "modified": "2026-12-23T12:00:00.000Z",
+      "headers": [],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{tokenAdmin}}"
+      }
+    },
+    {
+      "_id": "r35",
+      "colId": "allegados",
+      "containerId": "f5",
+      "name": "Eliminar reseña",
+      "url": "{{url}}/resenas/2",
+      "method": "DELETE",
+      "sortNum": 350000,
+      "created": "2026-12-23T12:00:00.000Z",
+      "modified": "2026-12-23T12:00:00.000Z",
+      "headers": [],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{tokenCliente}}"
+      }
+    }
+  ]
+}
